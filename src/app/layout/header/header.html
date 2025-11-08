@@ -1,0 +1,23 @@
+<header>
+  <div class="container">
+    <!-- Logo/Brand -->
+    <a routerLink="/" class="text-decoration-none">
+      <h1 class="text-white mb-0">Flight Booking</h1>
+    </a>
+    
+    <!-- Navigation -->
+    <nav>
+      <ul class="nav">
+        <li class="nav-item" *ngFor="let navItem of navItems">
+          <a 
+            class="nav-link" 
+            [routerLink]="navItem.path"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{exact: true}">
+            {{navItem.label}}
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
