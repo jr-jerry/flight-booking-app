@@ -1,1 +1,62 @@
-<p>flight-list works!</p>
+<div class=" my-4">
+
+  <!-- Booking Success Message -->
+  <div *ngIf="isBooked" class="alert alert-success text-center fw-semibold shadow-sm rounded mb-3">
+    Flight Booked Successfully — Proceed to Payment
+  </div>
+
+  <div *ngFor="let f of flight" class="flight-card shadow-sm rounded-4 p-4 mb-3">
+
+    <div class="row align-items-center">
+
+      <!-- Flight Number -->
+      <div class="col-md-2 text-center">
+        <h5 class="fw-bold text-dark mb-0">{{ f.flightNumber }}</h5>
+        <small class="text-muted">Non-Stop</small>
+      </div>
+
+      <!-- Route -->
+      <div class="col-md-3">
+        <div class="fw-bold">{{ f.departureAirportName }}</div>
+        <small class="text-muted">From</small>
+      </div>
+
+      <div class="col-md-1 text-center fs-5">
+        ➜
+      </div>
+
+      <div class="col-md-3">
+        <div class="fw-bold">{{ f.arrivalAirportName }}</div>
+        <small class="text-muted">To</small>
+      </div>
+
+      <!-- Price -->
+      <div class="col-md-2 text-center">
+        <h5 class="fw-bold text-primary mb-0">₹ {{ f.price }}</h5>
+        <small class="text-muted">Per Passenger</small>
+      </div>
+
+      <!-- Book Button -->
+      <div class="col-md-1 text-end">
+        <button
+          class="btn btn-dark rounded-pill px-3 book-pro-btn"
+          [disabled]="isBooked"
+          (click)="bookFlight(f)">
+          {{ isBooked ? "Booked" : "Book" }}
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Timing Row -->
+    <div class="row text-center mt-3">
+      <div class="col-md-6">
+        <small>Departure: <b>{{ f.departureAirportName }}</b></small>
+      </div>
+      <div class="col-md-6">
+        <small>Arrival: <b>{{ f.arrivalTime }}</b></small>
+      </div>
+    </div>
+
+  </div>
+</div>

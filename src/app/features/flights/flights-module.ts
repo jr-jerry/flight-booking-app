@@ -15,7 +15,7 @@ const routes:Routes=[
     component:FlightLayout,
     children:[
       {
-        path:'',component:FlightSearch
+        path:'search',component:FlightList
       },
       {
         path:':id',component:FlightDetails

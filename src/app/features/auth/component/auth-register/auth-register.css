@@ -1,0 +1,104 @@
+:root {
+  --theme-dark: #343a40;
+  --theme-accent: #0d6efd;
+  --theme-light: #f8f9fa;
+}
+
+.register-page {
+  background: linear-gradient(to bottom, #dee2e6, #ced4da);
+}
+
+.register-wrapper {
+  background-color: var(--theme-dark);
+  border-radius: 12px;
+  overflow: hidden;
+  max-width: 800px;
+  min-height: 480px;
+  width: 100%;
+}
+textarea.form-control {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.register-image {
+  flex: 1;
+  background-image: url('https://thumbs.dreamstime.com/b/business-travel-concept-registration-online-sign-document-button-to-register-flying-plane-use-websites-airline-197212011.jpg');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.overlay-text {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.5);
+  padding: 15px;
+  border-radius: 6px;
+  width: 80%;
+}
+
+.register-form {
+  flex: 1;
+  background-color: var(--theme-dark);
+  border-left: 3px solid var(--theme-accent);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.form-label {
+  font-weight: 500;
+  color: #f8f9fa;
+  font-size: 0.9rem;
+}
+
+.form-control {
+  background-color: #495057;
+  color: #fff;
+  border: 1px solid #6c757d;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus {
+  background-color: #3e444a;
+  border-color: var(--theme-accent);
+  box-shadow: 0 0 5px rgba(13, 110, 253, 0.3);
+}
+
+.btn-primary {
+  background-color: var(--theme-accent);
+  border: none;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: #0b5ed7;
+}
+
+.invalid-feedback {
+  color: #ff6b6b;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 768px) {
+  .register-wrapper {
+    flex-direction: column;
+    max-width: 400px;
+  }
+
+  .register-image {
+    display: none;
+  }
+
+  .register-form {
+    border-left: none;
+    border-top: 3px solid var(--theme-accent);
+  }
+}

@@ -1,0 +1,26 @@
+.flight-card {
+  max-width: 850px;
+  backdrop-filter: blur(8px);
+  border: 1px solid #eee;
+}
+
+.form-select, .form-control {
+  border-radius: 0;
+  padding-left: 0;
+  padding-bottom: 6px;
+  box-shadow: none !important;
+}
+
+.form-select:focus, .form-control:focus {
+  border-bottom: 2px solid #000;
+}
+
+.search-btn {
+  transition: 0.3s ease;
+}
+
+.search-btn:hover {
+  transform: translateY(-2px);
+  background: #000;
+  box-shadow: 0px 6px 12px rgba(0,0,0,0.2);
+}

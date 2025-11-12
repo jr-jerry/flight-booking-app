@@ -1,37 +1,80 @@
-<div class="flight-search-wrapper d-flex flex-column gap-2">
+ <div class=" my-2">
+  <div class="flight-card mx-auto p-4 p-md-5 shadow-lg rounded-4 bg-white">
 
-    <div class="first-block">
-        first Block
-    </div>
+    <h4 class="text-center mb-4 fw-bold text-dark">Search Flights</h4>
 
-    <div class="search-form">
-        <form #flightForm="ngForm" (ngSubmit)="onSearch(flightForm)" class="d-flex gap-2">
+    <form #flightForm="ngForm" (ngSubmit)="onSearch(flightForm)" class="row g-4">
 
-            <select id="from" name="from" [(ngModel)]="flight.from" required >
-                <option value="" disabled selected>FROM</option>
-                <option *ngFor="let airport of AirportList" [ngValue]="airport.cityName" >
-                    {{airport?.cityName}}
-                </option>
-            </select>
-            <small *ngIf="from.touched " class="error-message">
-                <p *ngIf="from.errors?.['required']">Select City </p>
-            </small>
+      <!-- From -->
+      <div class="col-md-4">
+        <div class="form-floating">
+          <select id="from" name="from" class="form-select border-0 border-bottom"
+                  [(ngModel)]="flight.from" required>
+            <option value="" disabled selected></option>
+            <option *ngFor="let airport of AirportList"
+                    [value]="airport.airportId">
+              {{ airport.cityName }} ({{ airport.airportCode }})
+            </option>
+          </select>
+          <label class="text-secondary">From</label>
+        </div>
 
-            <select id="to" name="to" [(ngModel)]="flight.to" required>
-                <option value="" disabled selected>TO</option>
-                <option value="" *ngFor="let airport of AirportList" [ngValue]="airport.cityName">{{airport?.cityName}}</option>
-            </select>
-            <small *ngIf="to.touched" class="error-message">
-                <p *ngIf="to.errors?.['required']">Select city</p>
-            </small>
+        <div *ngIf="flightForm.controls['from']?.touched && flightForm.controls['from'].invalid"
+             class="text-danger small mt-1">
+          Select departure
+        </div>
+      </div>
 
-            <input type="date" name="date" id="date" placeholder="Date" [(ngModel)]="flight.date">
+      <!-- To -->
+      <div class="col-md-4">
+        <div class="form-floating">
+          <select id="to" name="to" class="form-select border-0 border-bottom"
+                  [(ngModel)]="flight.to" required>
+            <option value="" disabled selected></option>
+            <option *ngFor="let airport of AirportList"
+                    [value]="airport.airportId">
+              {{ airport.cityName }} ({{ airport.airportCode }})
+            </option>
+          </select>
+          <label class="text-secondary">To</label>
+        </div>
 
-            <button type="submit" [disabled]="flightForm.invalid" class="submit-btn">search</button>
+        <div *ngIf="flightForm.controls['to']?.touched && flightForm.controls['to'].invalid"
+             class="text-danger small mt-1">
+          Select destination
+        </div>
+      </div>
 
-        </form>
-    </div>
-        <div class="cancel-details">
-        cancel details
-    </div>
+      <!-- Date -->
+      <div class="col-md-4">
+        <div class="form-floating">
+          <input type="datetime-local"
+                 name="date"
+                 class="form-control border-0 border-bottom"
+                 [(ngModel)]="flight.date"
+                 required>
+          <label class="text-secondary">Travel Date</label>
+        </div>
+
+        <div *ngIf="flightForm.controls['date']?.touched && flightForm.controls['date'].invalid"
+             class="text-danger small mt-1">
+          Select valid date
+        </div>
+      </div>
+
+      <div class="text-center mt-4">
+        <button type="submit"
+                [disabled]="flightForm.invalid"
+                class="btn btn-dark px-4 py-2 rounded-pill fw-semibold search-btn">
+          Search Flights
+        </button>
+      </div>
+
+    </form>
+
+    <p class="text-muted text-center mt-3 small">
+      Secure booking • No hidden charges
+    </p>
+
+  </div>
 </div>

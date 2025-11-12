@@ -1,1 +1,68 @@
-<p>booking-list works!</p>
+<div class="row g-4">
+  <div class="col-md-7">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Flight Details</h5>
+        <p class="card-text">
+          <span class="fw-bold">From:</span> {{ flightDetails?.departureAirportName }} ({{ flightDetails?.departureAirportCode }})<br>
+          <span class="fw-bold">To:</span> {{ flightDetails?.arrivalAirportName}} ({{ flightDetails?.arrivalAirportCode }})<br>
+          <span class="fw-bold">Departure:</span> {{ flightDetails?.departureDate | date:'shortDate' }} {{ flightDetails?.departureTime }}<br>
+          <span class="fw-bold">Arrival:</span> {{ flightDetails?.arrivalDate | date:'shortDate' }} {{ flightDetails?.arrivalTime }}<br>
+          <span class="fw-bold">Duration:</span>{{duration}}<br>
+          <span class="fw-bold">Aircraft Number:</span> {{ flightDetails?.flightNumber }}<br>
+          <span class="fw-bold">No. of Seats:</span> {{ flightDetails?.totalSeats }}
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-5">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Seats</h5>
+        <div class="seat-list d-flex flex-row gap-2">
+          <div *ngFor="let seat of avaiblableSeat; let seatNo=index" class="seat-item">
+            <div class="seat-number border" [class.booked]="seat===1" >{{seatNo+1}}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- flightId: 189, flightNumber: 'ssssss-123', arrivalTime: '14:13', departureTime: '02:12', price: 23444, …} -->
+<!-- arrivalAirportCode
+: 
+"Noida 9"
+arrivalAirportName
+: 
+"NOIDA AIRPORT"
+arrivalTime
+: 
+"14:13"
+departureAirportCode
+: 
+"PUN"
+departureAirportName
+: 
+"Pune Airport"
+departureTime
+: 
+"02:12"
+flightId
+: 
+189
+flightNumber
+: 
+"ssssss-123"
+price
+: 
+23444
+totalSeats
+: 
+12
+vendorLogoUrl
+: 
+"string"
+vendorName
+: 
+"string" -->

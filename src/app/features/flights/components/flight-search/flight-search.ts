@@ -3,6 +3,7 @@ import { Airport, Flight } from '../../services/flight';
 import { HttpClient } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-flight-search',
@@ -12,8 +13,8 @@ import { FormsModule, NgForm } from '@angular/forms';
 })
 export class FlightSearch implements OnInit {
   AirportList:any=[];
-    constructor(private airPortService:Flight){}
-    flight:{from:string,to:string,date:Date | null}={
+    constructor(private airPortService:Flight,private router:Router,private route:ActivatedRoute){}
+    flight={
       from:'',to:'',date:null
     };
       
@@ -31,7 +32,9 @@ export class FlightSearch implements OnInit {
 
   onSearch(flightForm:NgForm){
     if(flightForm.valid){
-      console.log(flightForm);
+      // console.log(flightForm.control.value);
+      this.airPortService.addSearchData(flightForm.control.value)
+      this.router.navigate(['search'],{relativeTo:this.route})
     }else{
       console.log("form invalid");
     }
